@@ -1,0 +1,67 @@
+React is a JavaScript library for building user interfaces. It helps developers create interactive pages from small, reusable components.
+
+## Components and JSX
+
+A React component is a function that returns UI. Component names begin with a capital letter, and components can be composed together to build a page.
+
+```jsx
+function Greeting() {
+  return <h1>Hello, React!</h1>;
+}
+```
+
+JSX is a syntax that looks like HTML but is written inside JavaScript. Use `className` instead of `class`, and wrap JavaScript expressions in curly braces. A component must return one parent element; a fragment (`<>...</>`) can group elements without adding another HTML element.
+
+## Props
+
+Props pass data from a parent component to a child component. A child should treat its props as read-only and should not change them.
+
+```jsx
+function Greeting({ name }) {
+  return <h1>Hello, {name}!</h1>;
+}
+
+<Greeting name="Sam" />
+```
+
+Props make components reusable with different data. A parent can also pass a function as a prop so a child can notify the parent when an action occurs.
+
+## State and useState
+
+State stores information that can change while a component is being used. When state changes, React renders the component again so the UI can show the latest value. The `useState` hook lets a function component declare state:
+
+```jsx
+import { useState } from "react";
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <button onClick={() => setCount((current) => current + 1)}>
+      Count: {count}
+    </button>
+  );
+}
+```
+
+`useState` returns the current value and a setter function. Pass an initial value to `useState`. Call the setter to request an update; do not directly change an object or array stored in state. Create a new object or array instead. When the next value depends on the previous value, use the functional form, such as `setCount((current) => current + 1)`.
+
+Props and state are different: props come from a parent, while state belongs to the component that declares it. Keep state in the closest common parent when multiple components need to share the same changing value.
+
+## Events, lists, and conditional UI
+
+React handles browser events with props such as `onClick` and `onChange`. Pass a function as the handler, for example `onClick={handleClick}`; do not call it during rendering with `onClick={handleClick()}` unless the call is intentionally needed.
+
+Use JavaScript conditions to show different UI states. For example, `{isLoading ? <p>Loading...</p> : <Results />}` displays a loading message or results. Use `.map()` to render a list, and give each item a stable `key`, such as its database ID. Keys help React match items when a list changes; avoid using array positions as keys when items can be reordered or removed.
+
+## Effects and Hooks
+
+`useEffect` synchronizes a component with something outside React, such as a browser event listener, timer, or network connection. Its dependency array determines when the effect runs. Return a cleanup function to remove listeners, clear timers, or disconnect external resources when the effect is no longer needed.
+
+Do not use an effect for values that can be calculated from existing props or state during rendering. This avoids unnecessary updates and keeps data flow easier to follow.
+
+Hooks such as `useState` and `useEffect` must be called at the top level of a function component or another custom hook. Do not call Hooks inside loops, conditions, or nested functions. This lets React keep Hook state in a consistent order between renders.
+
+## Forms and accessibility
+
+A controlled input gets its value from React state and updates that state in `onChange`. This makes it possible to validate input and respond to edits. Use labels associated with form controls, buttons for actions, and meaningful alternative text for informative images. Semantic HTML and keyboard-accessible controls help people using assistive technologies.

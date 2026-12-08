@@ -1,0 +1,24 @@
+/* styles/theme.css — import once, before every other stylesheet. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+:root {
+  --ink: #141413;
+  --surface: #1f1e1c;
+  --surface-2: #292825;
+  --text: #f5f5f4;
+  --muted: #a8a29e;
+  --accent: #d97706;
+  --accent-strong: #f59e0b;
+  --on-accent: #141413;
+  --highlight: #d97706;
+  --line: #2e2d2a;
+  --line-strong: #2e2d2a;
+  --hard: #0b0b0a;
+  --danger: #ff9fb0;
+  --ok: #86c99b;
+  --warn: #f6c453;
+  --radius: 8px;
+  --radius-sm: 6px;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
