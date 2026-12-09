@@ -90,7 +90,7 @@ The API listens at `http://localhost:5000` by default and processes uploaded doc
 
 ### Configure and start the client
 
-The client defaults to `http://localhost:5000/api`. If your API is elsewhere, create `client/.env`:
+The client uses the same-origin `/api` path. Vite proxies that path to the local API at `http://localhost:5000`. If your API is elsewhere, create `client/.env`:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
@@ -200,7 +200,9 @@ Suggested screenshots for a portfolio: the signed-in chat with history, document
 
 ## Deployment notes
 
-Deploy the React client as a static site and the API as a Node.js service connected to MongoDB. Run a single API instance because document jobs and rate-limit counters are stored in the API process. Set `VITE_API_URL` to the public API URL and `CORS_ORIGINS` to the exact frontend origin. Use strong secrets, URL-encode special characters in MongoDB credentials, terminate HTTPS at a trusted reverse proxy, and set `TRUST_PROXY` only to the correct trusted proxy setting.
+The root `vercel.json` deploys the Vite client and Express API as Vercel services in one project. Requests to `/api/*` are routed to the API service; all other paths are routed to the client. The browser uses the same-origin `/api` path, so no client-side service binding or public API URL is needed.
+
+Configure `MONGODB_URI`, `JWT_SECRET`, and `GROQ_API_KEY` for the server service in Vercel. Set `CORS_ORIGINS` to the exact deployed frontend origin(s), including any preview origins you use. Document processing jobs and rate-limit counters are in-process, so this application currently depends on a single API instance; Vercel's scaling behavior does not provide that guarantee. Move these to shared external services before relying on multi-instance scaling. Set `TRUST_PROXY` only to the correct trusted proxy setting.
 
 The API applies in-memory limits of 10 registration/login requests per IP per 15 minutes, 30 chat/summary requests per authenticated user per minute, and 10 uploads per user per hour. Pino emits structured request and application logs; authorization and cookie headers are redacted. Groq requests use bounded retries and timeouts.
 

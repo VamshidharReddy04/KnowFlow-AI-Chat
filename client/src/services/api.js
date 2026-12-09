@@ -1,7 +1,7 @@
 // Handles all API communication between the frontend and backend of the application
 import { getToken, logout } from "./auth.js";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+const API_URL = import.meta.env.VITE_API_URL || "/api";
 
 // Authorization header for protected endpoints
 export function getAuthHeaders() {
